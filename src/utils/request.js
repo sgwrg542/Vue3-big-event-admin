@@ -1,9 +1,9 @@
-import { useUserStore } from '@/stores/user'
+import { useUserStore } from '@/stores'
 import axios from 'axios'
 import router from '@/router'
 import { ElMessage } from 'element-plus'
 
-const baseURL = 'http://big-event-vue-api-t.itheima.net'
+const baseURL = 'https://big-event-vue-api-t.itheima.net'
 
 const instance = axios.create({
   baseURL,
@@ -31,7 +31,7 @@ instance.interceptors.response.use(
   },
   (err) => {
     ElMessage({
-      message: err.response.data.message || '服务异常',
+      message: err.response?.data?.message || '服务异常',
       type: 'error'
     })
     console.log(err)

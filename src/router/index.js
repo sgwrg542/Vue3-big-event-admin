@@ -1,3 +1,4 @@
+import { useUserStore } from '@/stores'
 import { createRouter, createWebHistory } from 'vue-router'
 
 // createRouter 创建路由实例
@@ -19,7 +20,7 @@ const router = createRouter({
           component: () => import('@/views/article/ArticleManage.vue')
         },
         {
-          path: '/article/channele',
+          path: '/article/channel',
           component: () => import('@/views/article/ArticleChannel.vue')
         },
         {
@@ -37,6 +38,11 @@ const router = createRouter({
       ]
     }
   ]
+})
+
+router.beforeEach((to) => {
+  const userStore = useUserStore()
+  if (!userStore.token && to.path !== '/login') return '/login'
 })
 
 export default router

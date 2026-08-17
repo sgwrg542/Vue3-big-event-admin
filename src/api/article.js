@@ -1,0 +1,29 @@
+import request from '@/utils/request'
+export const artGetChannelsService = () => request.get('/my/cate/list')
+// 添加文章分类
+export const artAddChannelService = (data) => request.post('/my/cate/add', data)
+// 编辑文章分类
+export const artEditChannelService = (data) =>
+  request.put('/my/cate/info', data)
+export const artDelChannelService = (id) =>
+  request.delete('/my/cate/del', { params: { id } })
+export const artGetListService = (params) =>
+  request.get('/my/article/list', { params })
+export const artPublishService = (data) => request.post('/my/article/add', data)
+// 编辑文章回显
+export const artGetDetailService = (id) =>
+  request.get('my/article/info', { params: { id } })
+// 封装编辑接口
+export const artEditService = (data) => request.put('my/article/info', data)
+// 封装删除接口
+export const artDelService = (id) =>
+  request.delete('my/article/info', { params: { id } })
+// 封装接口，更新个人信息
+export const userUpdateInfoService = ({ id, nickname, email }) =>
+  request.put('/my/userinfo', { id, nickname, email })
+// 上传头像
+export const userUploadAvatarService = (avatar) =>
+  request.patch('/my/update/avatar', { avatar })
+// 封装接口，更新密码信息
+export const userUpdatePassService = ({ old_pwd, new_pwd, re_pwd }) =>
+  request.patch('/my/updatepwd', { old_pwd, new_pwd, re_pwd })

@@ -4,29 +4,29 @@ import js from '@eslint/js'
 import pluginVue from 'eslint-plugin-vue'
 import pluginOxlint from 'eslint-plugin-oxlint'
 import skipFormatting from 'eslint-config-prettier/flat'
-import pluginPrettier from 'eslint-plugin-prettier' // 新增
+import pluginPrettier from 'eslint-plugin-prettier'
 
 export default defineConfig([
   {
     name: 'app/files-to-lint',
-    files: ['**/*.{vue,js,mjs,jsx}']
-  },
-
-  globalIgnores(['**/dist/**', '**/dist-ssr/**', '**/coverage/**']),
-
-  {
+    files: ['**/*.{vue,js,mjs,jsx}'],
     languageOptions: {
       globals: {
-        ...globals.browser
+        ...globals.browser,
+        ElMessage: 'readonly',
+        ElMessageBox: 'readonly',
+        ElLoading: 'readonly'
       }
     }
   },
+
+  globalIgnores(['**/dist/**', '**/dist-ssr/**', '**/coverage/**']),
 
   js.configs.recommended,
   ...pluginVue.configs['flat/essential'],
 
   ...pluginOxlint.buildFromOxlintConfigFile('.oxlintrc.json'),
-  // ========== 这里粘贴转换后的规则 ==========
+
   {
     plugins: {
       prettier: pluginPrettier
@@ -36,13 +36,13 @@ export default defineConfig([
       'vue/multi-word-component-names': [
         'warn',
         {
-          ignores: ['index'] // vue组件名称多单词组成（忽略index.vue）
+          ignores: ['index']
         }
       ],
-      'vue/no-setup-props-destructure': ['off'], // 关闭 props 解构的校验
+      'vue/no-setup-props-destructure': ['off'],
       'no-undef': 'error'
     }
   },
-  // =======================================
+
   skipFormatting
 ])
